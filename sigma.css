@@ -1,0 +1,310 @@
+/* Темная, переливающаяся фоновая тема */
+:root {
+    --bg-dark-1: #071022;
+    --bg-dark-2: #0b1220;
+    --bg-dark-3: #0f1a2b;
+    --glass: rgba(255,255,255,0.04);
+    --glass-border: rgba(255,255,255,0.06);
+    --text-weak: rgba(234,243,255,0.92);
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: radial-gradient(circle at 10% 20%, rgba(80,120,200,0.06), transparent 15%),
+                radial-gradient(circle at 80% 70%, rgba(200,120,180,0.045), transparent 20%),
+                linear-gradient(120deg, var(--bg-dark-1), var(--bg-dark-2) 30%, var(--bg-dark-3));
+    background-size: 200% 200%;
+    animation: gradientShift 14s ease-in-out infinite;
+    color: var(--text-weak);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Мягкий движущийся световой оверлей */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at 20% 10%, rgba(255,255,255,0.035), transparent 15%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.02), transparent 18%);
+    mix-blend-mode: screen;
+    opacity: 0.9;
+    animation: overlayMove 18s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes overlayMove {
+    0% { transform: translate(0,0) scale(1); opacity: 0.9; }
+    50% { transform: translate(6%, -4%) scale(1.02); opacity: 1; }
+    100% { transform: translate(0,0) scale(1); opacity: 0.9; }
+}
+
+/* Общие стили для контейнера */
+.card-ad-container {
+    position: relative;
+    z-index: 1;
+    font-family: 'Arial', sans-serif;
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+    text-align: center;
+    overflow: hidden; /* Важно для анимации карты */
+    backdrop-filter: blur(8px) saturate(120%);
+}
+
+/* Заголовок и подзаголовок */
+.card-ad-header h1 {
+    color: #eaf3ff;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.card-ad-header p {
+    color: rgba(234,243,255,0.78);
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    animation: fadeIn 1.5s ease-out 0.5s backwards;
+}
+
+/* Стили для макета карты */
+.card-mockup {
+    perspective: 1000px; /* Для 3D-эффекта */
+    width: 320px;
+    height: 200px;
+    margin: 40px auto;
+    position: relative;
+    animation: floatCard 3s ease-in-out infinite; /* Анимация "плавания" */
+}
+
+.card-front, .card-back {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    backface-visibility: hidden; /* Скрывает обратную сторону элемента */
+    transition: transform 0.8s;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card-front {
+    background: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%); /* Красивый градиент */
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: rotateY(0deg);
+}
+
+.card-back {
+    background: linear-gradient(45deg, #2575fc 0%, #6a11cb 100%);
+    color: #fff;
+    padding: 20px;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 0.8em;
+}
+
+/* Переворот карты при наведении (для интерактивности) */
+.card-mockup:hover .card-front {
+    transform: rotateY(-180deg);
+}
+
+.card-mockup:hover .card-back {
+    transform: rotateY(0deg);
+}
+
+/* Элементы карты (логотип, чип, номер и т.д.) */
+.card-logo {
+    font-weight: bold;
+    font-size: 1.5em;
+    align-self: flex-end;
+}
+
+.card-chip {
+    width: 40px;
+    height: 30px;
+    background: linear-gradient(45deg, #d3c9b7, #a89f8b);
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+.card-number {
+    font-size: 1.3em;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+.card-holder, .card-valid {
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.magnetic-stripe {
+    width: 100%;
+    height: 50px;
+    background: #333;
+    margin-top: 20px;
+    border-radius: 3px;
+}
+
+.cvv-stripe {
+    width: 80%;
+    height: 30px;
+    background: #ccc;
+    color: #333;
+    line-height: 30px;
+    text-align: right;
+    padding-right: 10px;
+    margin-top: 15px;
+    border-radius: 3px;
+}
+
+
+/* Список преимуществ */
+.card-ad-features ul {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.card-ad-features li {
+    font-size: 1em;
+    color: #444;
+    margin: 10px 15px;
+    display: flex;
+    align-items: center;
+    opacity: 0; /* Изначально скрыты */
+    animation: slideInLeft 0.8s ease-out forwards; /* Анимация появления */
+}
+
+/* Задержка для каждого пункта списка */
+.card-ad-features li:nth-child(1) { animation-delay: 2s; }
+.card-ad-features li:nth-child(2) { animation-delay: 2.2s; }
+.card-ad-features li:nth-child(3) { animation-delay: 2.4s; }
+.card-ad-features li:nth-child(4) { animation-delay: 2.6s; }
+
+
+/* Иконки (можно заменить на Font Awesome или SVG) */
+.card-ad-features i {
+    margin-right: 10px;
+    color: #2575fc;
+    font-size: 1.5em;
+}
+/* Простые стили для иконок-заглушек */
+.icon-cashback::before { content: '💰'; }
+.icon-secure::before { content: '🔒'; }
+.icon-worldwide::before { content: '🌍'; }
+.icon-support::before { content: '📞'; }
+
+
+/* Кнопка действия */
+.call-to-action {
+    background: #00c6ff;
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 114, 255, 0.3);
+    margin-top: 30px;
+    animation: bounceIn 1s ease-out 2.8s backwards;
+}
+
+.call-to-action:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 114, 255, 0.4);
+}
+
+/* Анимации */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes floatCard {
+    0% { transform: translateY(0px) rotateX(5deg); }
+    50% { transform: translateY(-10px) rotateX(0deg); }
+    100% { transform: translateY(0px) rotateX(5deg); }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes bounceIn {
+    0%, 20%, 40%, 60%, 80%, 100% {
+        transition-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+    }
+    0% {
+        opacity: 0;
+        transform: scale3d(.3, .3, .3);
+    }
+    20% {
+        transform: scale3d(1.1, 1.1, 1.1);
+    }
+    40% {
+        transform: scale3d(.9, .9, .9);
+    }
+    60% {
+        opacity: 1;
+        transform: scale3d(1.03, 1.03, 1.03);
+    }
+    80% {
+        transform: scale3d(.97, .97, .97);
+    }
+    100% {
+        opacity: 1;
+        transform: scale3d(1, 1, 1);
+    }
+}
